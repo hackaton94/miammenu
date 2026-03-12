@@ -1,0 +1,202 @@
+===============================================================================
+                    GUIDE D'IMPORTATION - DATABASE_V2_SECURITY.SQL
+===============================================================================
+
+📅 Date : 11 Août 2025
+🎯 Objectif : Importer la structure v2.0 dans WampServer MySQL
+
+===============================================================================
+                              🚀 MÉTHODE RECOMMANDÉE
+===============================================================================
+
+1️⃣  DÉMARRER WAMPSERVER :
+    - Lancer WampServer
+    - Vérifier que l'icône est VERTE
+    - Si rouge/orange, résoudre les conflits de ports
+
+2️⃣  ACCÉDER À PHPMYADMIN :
+    - Clic droit sur l'icône WampServer
+    - Sélectionner "phpMyAdmin"
+    - Ou aller sur : http://localhost/phpmyadmin
+    - Login : root (pas de mot de passe par défaut)
+
+3️⃣  SÉLECTIONNER/CRÉER LA BASE :
+    - Si "miammenu" existe : cliquer dessus
+    - Si elle n'existe pas :
+      * Cliquer sur "Nouvelle base de données"
+      * Nom : miammenu
+      * Interclassement : utf8mb4_general_ci
+      * Cliquer "Créer"
+
+4️⃣  IMPORTER LE FICHIER :
+    - Cliquer sur l'onglet "Importer"
+    - "Choisir un fichier" → Sélectionner database_v2_security.sql
+    - Format : SQL
+    - Cliquer "Exécuter"
+
+5️⃣  VÉRIFIER L'IMPORTATION :
+    - Actualiser la liste des tables (F5)
+    - Vérifier la présence des nouvelles tables :
+      ✅ superadmins
+      ✅ restaurant_codes
+      ✅ activity_logs
+      ✅ notifications
+      ✅ user_sessions
+      ✅ system_settings
+
+===============================================================================
+                              🛠️ RÉSOLUTION DES ERREURS
+===============================================================================
+
+❌ ERREUR : "Table 'superadmins' already exists"
+✅ SOLUTION : Normal, le script utilise "IF NOT EXISTS"
+
+❌ ERREUR : "Unknown column 'status' in 'restaurants'"
+✅ SOLUTION : 
+   - La table restaurants n'a pas été modifiée
+   - Exécuter manuellement les ALTER TABLE du script
+
+❌ ERREUR : "Access denied for user 'root'"
+✅ SOLUTION :
+   - Vérifier que WampServer est démarré
+   - Utiliser le bon utilisateur MySQL
+   - Par défaut WampServer : root sans mot de passe
+
+❌ ERREUR : "Can't connect to MySQL server"
+✅ SOLUTION :
+   - Redémarrer WampServer
+   - Vérifier que MySQL est démarré (icône verte)
+   - Changer le port MySQL si conflit (3306 par défaut)
+
+===============================================================================
+                              📊 CONTENU DU FICHIER SQL
+===============================================================================
+
+🏗️  NOUVELLES TABLES CRÉÉES :
+
+1️⃣  superadmins (6 colonnes)
+    - Comptes administrateurs système
+    - Gestion des permissions globales
+
+2️⃣  restaurant_codes (8 colonnes)
+    - Codes d'accès pour inscription restaurateurs
+    - Suivi des utilisations et validité
+
+3️⃣  activity_logs (7 colonnes)
+    - Historique de toutes les actions
+    - Traçabilité complète du système
+
+4️⃣  notifications (8 colonnes)
+    - Système de notifications intégré
+    - Gestion des alertes utilisateurs
+
+5️⃣  user_sessions (7 colonnes)
+    - Sessions utilisateurs sécurisées
+    - Gestion avancée des connexions
+
+6️⃣  system_settings (9 colonnes)
+    - Paramètres système configurables
+    - Gestion centralisée des options
+
+🔧 MODIFICATIONS TABLES EXISTANTES :
+
+📋 restaurants (13 nouvelles colonnes)
+   - status (pending/approved/rejected/suspended)
+   - approved_by, approved_at
+   - rejected_by, rejected_at, rejection_reason
+   - suspended_by, suspended_at, suspension_reason
+   - trial_start_date, trial_end_date
+   - subscription_type, subscription_expires_at
+   - last_activity, is_online
+
+===============================================================================
+                              📝 DONNÉES DE TEST INCLUSES
+===============================================================================
+
+👤 SUPERADMIN PAR DÉFAUT :
+   Username : superadmin
+   Email    : admin@miammenu.com
+   Password : password
+   Status   : Actif
+
+🎫 CODES RESTAURATEUR :
+   REST2025001 : 5 utilisations (test principal)
+   REST2025002 : 3 utilisations (test secondaire)
+   DEMO2025    : 999 utilisations (démonstration)
+
+⚙️  PARAMÈTRES SYSTÈME :
+   - Durée période d'essai : 30 jours
+   - Notifications email : Activées
+   - Version application : 2.0.0
+   - Email support : support@miammenu.com
+
+===============================================================================
+                              🧪 TESTS POST-IMPORTATION
+===============================================================================
+
+1️⃣  VÉRIFIER LES TABLES :
+    SELECT COUNT(*) FROM superadmins;        -- Doit retourner 1
+    SELECT COUNT(*) FROM restaurant_codes;   -- Doit retourner 3
+    SELECT COUNT(*) FROM system_settings;    -- Doit retourner 6
+
+2️⃣  TESTER LA CONNEXION SUPERADMIN :
+    - Aller sur : http://localhost/MiamMenu/test_superadmin_login.php
+    - Tous les tests doivent être ✅
+
+3️⃣  TESTER L'INTERFACE :
+    - Superadmin : http://localhost/MiamMenu/superadmin/login.php
+    - Restaurateur : http://localhost/MiamMenu/admin/login.php
+
+===============================================================================
+                              ⚠️ NOTES IMPORTANTES
+===============================================================================
+
+🔒 SÉCURITÉ :
+   - Le mot de passe superadmin par défaut est "password"
+   - CHANGER ce mot de passe en production !
+   - Les codes restaurateur sont à usage limité
+
+💾 SAUVEGARDE :
+   - Faire une sauvegarde avant importation
+   - Exporter la base existante si elle contient des données
+
+🌐 HÉBERGEMENT :
+   - Ce script est conçu pour le développement local
+   - Adapter les paramètres pour la production
+   - Utiliser des mots de passe forts en production
+
+===============================================================================
+                              📞 SUPPORT
+===============================================================================
+
+🐛 EN CAS DE PROBLÈME :
+   1. Vérifier que WampServer fonctionne (icône verte)
+   2. Tester la connexion MySQL dans phpMyAdmin
+   3. Vérifier les logs d'erreur MySQL
+   4. Consulter la documentation WampServer
+
+📧 FICHIERS DE TEST :
+   - test_superadmin_login.php : Test complet du système
+   - generate_hash.php : Génération de hash de mot de passe
+
+===============================================================================
+                              ✅ RÉSUMÉ
+===============================================================================
+
+Le fichier database_v2_security.sql contient TOUT ce qui est nécessaire pour
+mettre à jour votre base de données MiamMenu vers la version 2.0 avec sécurité
+avancée.
+
+Après importation réussie :
+✅ Interface superadmin fonctionnelle
+✅ Système de codes restaurateur opérationnel  
+✅ Logs d'activité et notifications activés
+✅ Paramètres système configurés
+✅ Données de test prêtes
+
+Prochaine étape : Tester les interfaces et développer les fonctionnalités
+avancées (médias, paiements, multilingue).
+
+===============================================================================
+                          📅 Dernière mise à jour : 11/08/2025
+===============================================================================

@@ -1,0 +1,249 @@
+===============================================================================
+                    MIAMMENU v2.0 - INSTRUCTIONS DE CONNEXION ET DÉMO
+===============================================================================
+
+🎯 OBJECTIF
+-----------
+Ce fichier contient toutes les instructions pour tester MiamMenu v2.0 avec un
+compte restaurateur de démonstration pré-configuré avec des exemples.
+
+📋 ÉTAPES D'INSTALLATION ET CONFIGURATION
+------------------------------------------
+
+1. 📁 STRUCTURE DU PROJET
+   - Projet installé dans : C:\wamp64\www\MiamMenu\
+   - Base de données : miammenu
+   - Serveur : WampServer (Apache + MySQL + PHP)
+
+2. 🗄️ BASE DE DONNÉES
+   - Nom : miammenu
+   - Importer d'abord : database.sql
+   - Puis importer : database_v2_simple.sql (version sans codes restaurateur)
+   
+   ⚠️ IMPORTANT : Utiliser database_v2_simple.sql (les autres versions ont été supprimées)
+
+3. 🔧 CONFIGURATION SERVEUR
+   - Démarrer WampServer
+   - Vérifier que Apache et MySQL sont démarrés (icônes vertes)
+   - URL de base : http://localhost/MiamMenu/
+
+===============================================================================
+                              🏪 COMPTE DÉMO RESTAURATEUR
+===============================================================================
+
+📧 IDENTIFIANTS DE CONNEXION
+-----------------------------
+Email     : demo@miammenu.com
+Mot de passe : demo123
+Restaurant : Restaurant La Belle Époque
+Adresse   : 123 Rue de la Gastronomie, 75001 Paris, France
+Téléphone : +33 1 23 45 67 89
+
+🍽️ MENU DÉMO PRÉ-CONFIGURÉ
+---------------------------
+
+ENTRÉES (4 plats)
+├── Salade César - 12,50€ ✅ Disponible
+│   └── Salade romaine, croûtons, parmesan, sauce César maison
+├── Soupe à l'oignon - 9,80€ ✅ Disponible
+│   └── Soupe traditionnelle française gratinée au fromage
+
+PLATS PRINCIPAUX (3 plats)
+├── Bœuf Bourguignon - 24,90€ ✅ Disponible
+│   └── Bœuf mijoté au vin rouge avec légumes de saison
+├── Saumon Grillé - 22,50€ ✅ Disponible
+│   └── Filet de saumon grillé, sauce hollandaise, légumes verts
+├── Risotto aux Champignons - 18,90€ ❌ Indisponible
+│   └── Risotto crémeux aux champignons de saison
+
+DESSERTS (2 plats)
+├── Tarte Tatin - 8,50€ ✅ Disponible
+│   └── Tarte aux pommes caramélisées, crème fraîche
+├── Mousse au Chocolat - 7,90€ ✅ Disponible
+│   └── Mousse au chocolat noir 70%, chantilly
+
+BOISSONS (2 items)
+├── Vin Rouge - Côtes du Rhône - 28,00€ ✅ Disponible
+│   └── Bouteille de vin rouge, millésime 2020
+├── Eau Pétillante - 3,50€ ✅ Disponible
+│   └── Bouteille d'eau pétillante 50cl
+
+===============================================================================
+                              🌍 SYSTÈME MULTILINGUE
+===============================================================================
+
+🇫🇷 FRANÇAIS / 🇺🇸 ENGLISH
+----------------------------
+- Sélection de langue avant connexion/inscription
+- Interface complètement traduite
+- Menu disponible en français et anglais
+- Changement de langue dans les paramètres
+
+URL Sélecteur de langue : http://localhost/MiamMenu/language-selector.php
+
+===============================================================================
+                              🔗 URLS IMPORTANTES
+===============================================================================
+
+🏠 ACCUEIL
+----------
+Page d'accueil : http://localhost/MiamMenu/
+
+🔐 AUTHENTIFICATION
+-------------------
+Sélection langue : http://localhost/MiamMenu/language-selector.php
+Connexion resto   : http://localhost/MiamMenu/admin/login.php
+Inscription resto : http://localhost/MiamMenu/admin/register.php
+
+👨‍💼 INTERFACE RESTAURATEUR (après connexion)
+---------------------------------------------
+Dashboard         : http://localhost/MiamMenu/admin/index.php
+Gestion Menu      : http://localhost/MiamMenu/admin/menu.php
+QR Code           : http://localhost/MiamMenu/admin/qrcode.php
+Commandes         : http://localhost/MiamMenu/admin/orders.php
+Paramètres        : http://localhost/MiamMenu/admin/settings.php
+
+🔧 SUPERADMIN
+-------------
+Connexion         : http://localhost/MiamMenu/superadmin/login.php
+Dashboard         : http://localhost/MiamMenu/superadmin/dashboard.php
+Email : admin@miammenu.com
+Mot de passe : password
+
+🍽️ MENU PUBLIC
+---------------
+Menu restaurant   : http://localhost/MiamMenu/public/menu.php?restaurant_id=1
+
+===============================================================================
+                              ✅ FONCTIONNALITÉS TESTÉES
+===============================================================================
+
+🎯 COMPLÈTEMENT FONCTIONNELLES
+-------------------------------
+✅ Système multilingue (FR/EN)
+✅ Sélection langue avant connexion
+✅ Connexion/Déconnexion restaurateur
+✅ Dashboard restaurateur avec statistiques
+✅ Interface superadmin indépendante
+✅ Gestion des messages flash
+✅ QR Code avec design moderne et statistiques
+✅ Base de données v2 simplifiée (sans codes)
+✅ Notifications système
+
+🔄 EN COURS DE DÉVELOPPEMENT
+-----------------------------
+🔄 Ajout de catégories dans le menu (structure prête)
+🔄 Design page settings.php (à améliorer)
+🔄 Gestion complète des plats
+🔄 Système de commandes
+
+===============================================================================
+                              🧪 PROCÉDURE DE TEST
+===============================================================================
+
+1. 🌍 TEST MULTILINGUE
+   a) Aller sur : http://localhost/MiamMenu/language-selector.php
+   b) Choisir une langue (Français ou English)
+   c) Vérifier que l'interface change de langue
+
+2. 🔐 TEST CONNEXION RESTAURATEUR
+   a) Aller sur : http://localhost/MiamMenu/admin/login.php
+   b) Email : demo@miammenu.com
+   c) Mot de passe : demo123
+   d) Cliquer "Se connecter"
+
+3. 📊 TEST DASHBOARD
+   a) Vérifier l'affichage des statistiques
+   b) Tester la navigation entre les pages
+   c) Vérifier les notifications
+
+4. 🍽️ TEST GESTION MENU
+   a) Aller sur : http://localhost/MiamMenu/admin/menu.php
+   b) Voir les catégories et plats pré-configurés
+   c) Tester l'ajout d'une nouvelle catégorie
+   d) Modifier la disponibilité d'un plat
+
+5. 📱 TEST QR CODE
+   a) Aller sur : http://localhost/MiamMenu/admin/qrcode.php
+   b) Voir le QR code généré automatiquement
+   c) Tester les statistiques de scan
+   d) Générer des QR codes pour tables
+
+6. 👨‍💼 TEST SUPERADMIN
+   a) Aller sur : http://localhost/MiamMenu/superadmin/login.php
+   b) Email : admin@miammenu.com
+   c) Mot de passe : password
+   d) Vérifier le dashboard avec statistiques
+
+===============================================================================
+                              🐛 RÉSOLUTION DE PROBLÈMES
+===============================================================================
+
+❌ PROBLÈME : Page blanche
+🔧 SOLUTION : Vérifier que WampServer est démarré et que les modules sont actifs
+
+❌ PROBLÈME : Erreur base de données
+🔧 SOLUTION : 
+   - Vérifier que MySQL est démarré
+   - Importer database.sql puis database_v2_simple.sql
+   - Vérifier les paramètres dans config/database.php
+
+❌ PROBLÈME : Erreur PHP
+🔧 SOLUTION : 
+   - Vérifier les logs d'erreur dans WampServer
+   - S'assurer que PHP 7.4+ est utilisé
+
+❌ PROBLÈME : Connexion impossible
+🔧 SOLUTION : 
+   - Vérifier les identifiants
+   - Exécuter le script create_demo_account.php via phpMyAdmin
+
+===============================================================================
+                              📝 NOTES DE DÉVELOPPEMENT
+===============================================================================
+
+🎯 PRIORITÉS ACTUELLES
+-----------------------
+1. Finaliser l'ajout de catégories dans le menu
+2. Améliorer le design de admin/settings.php
+3. Implémenter la gestion complète des plats
+4. Ajouter le système de commandes
+
+🔧 FICHIERS MODIFIÉS RÉCEMMENT
+------------------------------
+- includes/language.php (système multilingue)
+- language-selector.php (sélecteur de langue)
+- admin/login.php (intégration multilingue)
+- admin/qrcode.php (design moderne complet)
+- database_v2_simple.sql (version finale sans codes)
+
+🗑️ FICHIERS SUPPRIMÉS
+----------------------
+- database_v2_security.sql (obsolète)
+- database_v2_security_compatible.sql (obsolète)
+
+===============================================================================
+                              📞 SUPPORT
+===============================================================================
+
+En cas de problème, vérifier :
+1. WampServer est démarré (icône verte)
+2. Base de données importée correctement
+3. URL correcte dans le navigateur
+4. Identifiants de connexion corrects
+
+Fichiers de logs :
+- Apache : C:\wamp64\logs\apache_error.log
+- PHP : C:\wamp64\logs\php_error.log
+- MySQL : C:\wamp64\logs\mysql.log
+
+===============================================================================
+                              🎉 BONNE UTILISATION !
+===============================================================================
+
+MiamMenu v2.0 est maintenant prêt pour les tests avec un compte démo complet
+incluant un menu réaliste et toutes les fonctionnalités de base.
+
+Dernière mise à jour : 12 Août 2025
+Version : 2.0.0
+Status : Version stable pour tests
